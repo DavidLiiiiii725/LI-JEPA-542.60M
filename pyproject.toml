@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "li-jepa-libero"
+version = "1.0.0"
+description = "Architecture and inference for the LI-JEPA 542.60M LIBERO policy"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "torch>=2.6", "huggingface-hub>=0.34,<1"]
+
+[project.optional-dependencies]
+text = ["transformers>=4.50,<5", "sentencepiece>=0.2", "protobuf>=4", "pillow>=9"]
+
+[project.scripts]
+li-jepa-infer = "li_jepa.infer:main"
+
+[tool.setuptools]
+packages = ["li_jepa"]
+
+[tool.ruff]
+line-length = 100
